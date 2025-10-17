@@ -1,70 +1,70 @@
-# Getting Started with Create React App
+﻿## chat-simulator
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A small React demo that renders a simple chat UI for experimenting with message layout and local chat simulation logic.
 
-## Available Scripts
+Project snapshot
+----------------
+- Stack: React (Create React App structure)
+- Entry: `src/index.js`
+- Top-level app: `src/App.js`
+- Main components: `src/components/ChatWindow.js`, `src/components/ChatMessage.js`
+- Styles: `src/App.css`, `src/index.css`
+- Test: `src/App.test.js`
 
-In the project directory, you can run:
+What this repo contains
+-----------------------
+This project is a minimal client-only chat interface (no backend). It demonstrates:
+- Rendering an ordered message list
+- Per-message styling and alignment (sender vs receiver)
+- Simple input handling to add messages
 
-### `npm start`
+Run (development)
+-----------------
+From PowerShell in the project root (c:\Users\Ruben\Documents\VSCode\chat-simulator):
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+```powershell
+npm install
+npm start
+```
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+The dev server runs on http://localhost:3000 by default and reloads on file changes.
 
-### `npm test`
+Run tests
+---------
+Run the bundled test once (no watch):
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+```powershell
+npm test -- --watchAll=false
+```
 
-### `npm run build`
+Key files (purpose)
+-------------------
+- `package.json` — scripts and deps
+- `public/index.html` — single-page shell
+- `src/index.js` — React bootstrap
+- `src/App.js` — app state and composition
+- `src/components/ChatWindow.js` — message list, input box, local message logic
+- `src/components/ChatMessage.js` — single-message rendering and props
+- `src/App.css`, `src/index.css` — small styling for layout
+- `src/App.test.js`, `src/setupTests.js` — test and test setup
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+Developer notes
+---------------
+- UI-only: messages live in component state. To persist, add localStorage or a backend API in `ChatWindow`.
+- `ChatMessage` is the place to change message markup, add avatars, timestamps, or reactions.
+- Prefer small CSS changes in `App.css` to keep the demo readable.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+Suggested small improvements
+--------------------------
+- Persist conversation to `localStorage` so messages survive refresh.
+- Add a mock bot in `ChatWindow` that replies after a short delay to demo two-way messaging.
+- Add keyboard handling (Enter to send, Shift+Enter for newline).
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+Contact / next steps
+-------------------
+If you want, I can:
+- add localStorage persistence (small change)
+- implement a mock delayed bot reply
+- add tests for message send/receive flows
 
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
-
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+README created with focused project information and PowerShell run/test commands.
